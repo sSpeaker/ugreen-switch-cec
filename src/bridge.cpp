@@ -22,7 +22,7 @@
 #include <IRrecv.h>
 #include <IRutils.h>
 
-#define FW_VERSION "2.1"
+#define FW_VERSION "2.2"
 // device settings (NVS namespace "dev")
 static String hostName = "ugreen-switch";   // network name, also the setup access point prefix
 static String webPass;                      // HTTP Basic password for user "admin"; empty = no password
@@ -427,13 +427,15 @@ static void zbLine(const String &l) {
     int s = l.indexOf("sleep=");
     zb.cfgSleep = s >= 0 ? l.substring(s + 6) : "";
   } else if (l.startsWith("dev ")) {
-    // dev <la> <pa> in=<n> [active] <name>
-    ZbDev d; int a = 4, e = l.indexOf(' ', a);
-    d.la = l.substring(a, e).toInt(); a = e + 1; e = l.indexOf(' ', a);
-    d.pa = l.substring(a, e); a = e + 4; e = l.indexOf(' ', a);
-    d.in = l.substring(a, e).toInt(); a = e + 1;
-    d.active = l.substring(a).startsWith("active ");
-    d.name = d.active ? l.substring(a + 7) : l.substring(a);
+    // dev <la> <pa> in=<n> [active] [<name>]
+    ZbDev d;
+    String f[4]; int k = 0, p0 = 4;
+    for (int i = 4; i <= (int)l.length() && k < 3; i++)
+      if (i == (int)l.length() || l[i] == ' ') { f[k++] = l.substring(p0, i); p0 = i + 1; }
+    String rest = p0 < (int)l.length() ? l.substring(p0) : "";
+    d.la = f[0].toInt(); d.pa = f[1]; d.in = f[2].startsWith("in=") ? f[2].substring(3).toInt() : 0;
+    d.active = rest == "active" || rest.startsWith("active ");
+    d.name = d.active ? (rest.length() > 7 ? rest.substring(7) : "") : rest;
     zbDevsNew.push_back(d);
     if (d.la >= 0 && d.la < 15) {
       uint16_t pa = parsePa(d.pa);

@@ -39,8 +39,8 @@ The IT6636 does the actual HDMI work on its own firmware; the ZB32 only tells it
 
 | file | what | how |
 |---|---|---|
-| `esp32c3-bridge-2.1-full.bin` | ESP32-C3, complete flash image | first install over USB: `esptool.py --chip esp32c3 write_flash 0x0 esp32c3-bridge-2.1-full.bin` |
-| `esp32c3-bridge-2.1-ota.bin` | ESP32-C3 application | web UI -> System -> ESP firmware, or `curl -F file=@... http://ugreen-switch.local/api/update/esp` |
+| `esp32c3-bridge-2.2-full.bin` | ESP32-C3, complete flash image | first install over USB: `esptool.py --chip esp32c3 write_flash 0x0 esp32c3-bridge-2.2-full.bin` |
+| `esp32c3-bridge-2.2-ota.bin` | ESP32-C3 application | web UI -> System -> ESP firmware, or `curl -F file=@... http://ugreen-switch.local/api/update/esp` |
 | `zb32fw-0.4.bin` | ZB32L003 replacement firmware | web UI -> System -> ZB32 firmware (programs over SWD, only changed sectors, verified) |
 | `stock/ugreen-cm624-zb32l003-stock-v2.0.0.bin` | original UGREEN firmware, full 64 KB flash (FW V2.0.0, build 2025-09-03; the flash is not read-protected) | same ZB32 upload restores the stock switch |
 

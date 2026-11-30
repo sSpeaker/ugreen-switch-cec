@@ -141,7 +141,7 @@ async function refresh(){
   [1,2,3].forEach(n=>$('l'+n).value=S.inputs[n-1].label);$('dName').value=S.device.name;
   $('haUrl').value=S.ha.url;$('haEv').checked=S.ha.events;$('haIr').checked=S.ha.irall;
   $('cAuto').checked=S.config.auto;$('cSleep').value=S.config.sleep;$('cDelay').value=S.config.delay;$('cBase').value=S.config.base=='unknown'?'':S.config.base;
-  const names=[...new Set(devs.filter(d=>d.name&&d.la!=0&&d.la!=5).map(d=>d.name))],sl=S.config.sleep.split(',').filter(Boolean);
+  const sl=S.config.sleep.split(',').map(x=>x.trim()).filter(Boolean),names=[...new Set(sl.concat(devs.filter(d=>d.name&&d.la!=0&&d.la!=5&&d.la!=15).map(d=>d.name)).concat(S.inputs.map(i=>i.device).filter(Boolean)))];
   $('cSleepBox').innerHTML=names.map(n=>`<label class="chk"><input type="checkbox" ${sl.includes(n)?'checked':''} onchange="toggleSleep('${esc(n)}',this.checked)"> ${esc(n)}</label>`).join('');}
  $('pState').textContent=S.device.password?'A password is set.':'No password: anyone on the network can use this page.';
  $('sysinfo').innerHTML=[['ESP',S.esp.version+' ('+S.esp.build+')'],['ZB32',S.zb32.version||'?'],['Wi-Fi',S.esp.ap?'setup access point':esc(S.esp.ssid)+', '+S.esp.rssi+' dBm'],['IP',S.esp.ip],['Uptime',up(S.esp.uptime)],['Free heap',Math.round(S.esp.heap/1024)+' KB']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
